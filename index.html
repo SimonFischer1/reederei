@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Föhr Reederei"><title>Föhr Reederei – Kasse</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<style>
+:root{--bg:#fff;--fg:#111827;--mut:#6b7280;--line:#e5e7eb;--card:#f6f7f8;--acc:#0b3d5c;--on:#fff;--ok:#16794a;--bad:#b42318;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1114;--fg:#eef0f2;--mut:#9aa3ad;--line:#262b31;--card:#171b20;--acc:#7fc1e8;--on:#0e1114;--ok:#2e9e6a;--bad:#d9534a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1114;--fg:#eef0f2;--mut:#9aa3ad;--line:#262b31;--card:#171b20;--acc:#7fc1e8;--on:#0e1114;--ok:#2e9e6a;--bad:#d9534a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+button,input{font:inherit;color:inherit}
+header{display:flex;gap:8px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+header b{font-weight:600;letter-spacing:.02em;white-space:nowrap}nav{display:flex;gap:6px;overflow-x:auto;flex:1;justify-content:flex-end}nav .btn{white-space:nowrap;padding:8px 12px}
+.btn{border:1px solid var(--line);background:var(--bg);padding:10px 16px;border-radius:10px;cursor:pointer}
+.btn.on,.btn.p{background:var(--acc);color:var(--on);border-color:var(--acc)}.btn.r{color:var(--bad);border-color:var(--bad)}
+.btn:disabled{opacity:.35;cursor:default}
+main{max-width:960px;margin:0 auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.t{text-align:left;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
+.t.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.t small{display:block;color:var(--mut);min-height:1.4em}.t strong{font-weight:600;font-size:18px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.sum{font-size:26px;font-weight:600}.mut{color:var(--mut)}.msg{background:var(--card);border-left:3px solid var(--acc);padding:12px 14px;border-radius:8px;margin:12px 0}
+.card{background:var(--card);border-radius:14px;padding:18px;margin:12px 0}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px}.pad .btn{padding:14px;font-size:18px}
+.money{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+input[type=text],input[type=password]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:6px 0}
+.login{max-width:320px;margin:12vh auto}
+.res{border-radius:18px;padding:32px 20px;text-align:center;color:#fff;margin-top:16px}.res h2{margin:0;font-size:44px;letter-spacing:.04em}.res.ok{background:var(--ok)}.res.bad{background:var(--bad)}.res .nm{font-size:26px;font-weight:600;margin:10px 0 2px}
+video{width:100%;max-height:50vh;border-radius:14px;background:#000;margin-top:12px}
+.rw{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.rw .btn{padding:6px 12px;margin-left:4px}.rw.x{opacity:.55}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bad);color:#fff}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}
+.tk{width:100%;max-width:420px;margin:16px auto;border:1px solid #d1d5db;border-radius:14px;overflow:hidden;background:#fff;color:#111;text-align:center;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tk .th{background:#0b3d5c;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}.tk .th b{font-size:18px;letter-spacing:.03em}.tk .th span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.tk .tb{padding:22px 20px 14px}.tk .pn{font-size:24px;font-weight:600}.tk .tf0{color:#555;margin-bottom:12px}
+.tk img{width:210px;height:210px;image-rendering:pixelated}.tk .no{font-family:ui-monospace,Menlo,monospace;font-size:15px;letter-spacing:.06em;margin:6px 0 14px}
+.tk table{text-align:left;font-size:14px;margin-top:6px}.tk td{padding:6px 0;border-bottom:1px solid #e5e7eb;color:#111}.tk td:last-child{text-align:right}
+.tk .ft{background:#f3f4f6;padding:12px 20px;font-size:12.5px;color:#374151;border-top:1px solid #e5e7eb}.tk .ft b{display:block;font-size:13.5px;color:#111;margin-bottom:2px}
+.tk .st{position:absolute;top:70px;right:-34px;transform:rotate(35deg);background:#b42318;color:#fff;padding:4px 50px;font-weight:700;letter-spacing:.1em}
+@media print{body *{visibility:hidden}body::before{display:none}.tk,.tk *{visibility:visible}.tk{margin:0 auto;border:1px solid #999;page-break-after:always}header,.bar,.noprint{display:none!important}}
+</style></head><body>
+<header><b>Föhr Reederei</b><nav><button class="btn" id="n_kasse" data-a="v:kasse">Kasse</button><button class="btn" id="n_ver" data-a="v:ver">Verlauf</button><button class="btn" id="n_loc" data-a="v:loc">Einheimische</button><button class="btn" id="n_ref" data-a="v:ref">Erstattung</button><button class="btn" id="n_ctl" data-a="v:ctl">Kontrolle</button><button class="btn" id="n_out" data-a="out">Abmelden</button></nav></header>
+<main id="app"></main>
+<script>
+const NAME="Föhr Reederei",SECRET="DEMO-GEHEIMNIS-VOR-LIVEBETRIEB-AENDERN",LOCAL=0.25;
+const T=[["single","Einfache Fahrt",9.9,"d0"],["ret","Hin und Zurück",17.9,"d0"],["day","Tageskarte",19.9,"d0"],["w1","Wochenkarte",49.9,"d6"],["w2","Zwei Wochen",89.9,"d13"],["m1","Monatskarte",149.9,"m1"],["m6","Sechs Monate",599.9,"m6"],["y1","Jahreskarte",999.9,"m12"]];
+const USERS={admin:["admin","admin"],kasse:["kasse","kasse"],kontrolle:["kontrolle","kontrolle"]},ALLOW={admin:["kasse","ver","loc","ref","ctl"],kasse:["kasse","ver","loc","ref"],kontrolle:["ctl"]},MAXU={single:1,ret:2},DEN=[50000,20000,10000,5000,2000,1000,500,200,100,50,20,10,5];
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const ldT=()=>ld("fhr_tk",[]),svT=a=>sv("fhr_tk",a);
+let P=ld("fhr_prices",{});const base=k=>P[k]??T.find(t=>t[0]==k)[2];
+const S={v:"kasse",role:null,sel:"single",loc:false,fn:"",ln:"",pay:null,given:0,buf:"",tk:[],res:null,cam:false,cfg:false,q:"",rc:null,msg:"",sale:false};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const eur=c=>(c/100).toLocaleString("de-DE",{style:"currency",currency:"EUR"});
+const unit=(k,loc)=>{let c=Math.round(base(k)*100);return loc?Math.round(c*(1-LOCAL)):c},tot=()=>unit(S.sel,S.loc);
+const left=ms=>{const m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?`${d} Tag${d>1?"e":""} ${h} Std`:h?`${h} Std ${m%60} Min`:`${m} Min`};const dt=ms=>new Date(ms).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"});
+const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),unb=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
+async function sig(s){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(SECRET),{name:"HMAC",hash:"SHA-256"},false,["sign"]);const m=await crypto.subtle.sign("HMAC",k,new TextEncoder().encode(s));return b64(String.fromCharCode(...new Uint8Array(m))).slice(0,22)}
+function span(rule,from){const d=new Date(from),n=+rule.slice(1);if(rule[0]=="d")d.setDate(d.getDate()+n);else{d.setMonth(d.getMonth()+n);d.setDate(d.getDate()-1)}d.setHours(23,59,59,0);return +d}
+async function issue(){const now=Date.now(),n=ld("fhr_n",0)+1,t=T.find(x=>x[0]==S.sel),id=`FHR-${new Date().getFullYear()}-${String(n).padStart(6,"0")}`;
+ const p={i:id,k:t[0],n:S.fn.trim()+" "+S.ln.trim(),l:S.loc?1:0,f:now,u:span(t[3],now)},body=b64(JSON.stringify(p));
+ const r={...p,qr:`FHR1.${body}.${await sig(body)}`,price:unit(t[0],S.loc),name:t[1],pay:S.pay,st:"ok",c:now};sv("fhr_n",n);svT([r,...ldT()]);sv("fhr_last",[id]);return[r]}
+async function verify(raw){try{const[h,body,s]=raw.trim().split(".");if(h!="FHR1"||s!=await sig(body))return{ok:0,why:"Ticket nicht echt"};
+ const p=JSON.parse(unb(body)),t=T.find(x=>x[0]==p.k),now=Date.now(),r={p,name:t[1]},rec=ldT().find(x=>x.i==p.i);
+ if(rec&&rec.st=="ref")return{...r,ok:0,why:"Erstattet – nicht mehr gültig"};
+ if(now<p.f)return{...r,ok:0,why:"Noch nicht gültig"};if(now>p.u)return{...r,ok:0,why:"Abgelaufen"};
+ const m=MAXU[p.k];if(m){const u=ld("fhr_uses",{});if((u[p.i]||0)>=m)return{...r,ok:0,why:"Bereits entwertet"};u[p.i]=(u[p.i]||0)+1;sv("fhr_uses",u);r.use=`Fahrt ${u[p.i]} von ${m}`+(u[p.i]>=m?" – Ticket ist jetzt entwertet":"")}
+ return{...r,ok:1,left:p.u-now}}catch(e){return{ok:0,why:"QR nicht lesbar"}}}
+function match(t,q){const raw=q.trim();if(!raw)return true;if(raw.startsWith("FHR1.")){try{return t.i==JSON.parse(unb(raw.split(".")[1])).i}catch(e){return false}}const l=raw.toLowerCase();return t.n.toLowerCase().includes(l)||t.i.toLowerCase().includes(l)}
+function rowH(t){return`<div class="rw${t.st=="ref"?" x":""}"><div><b>${esc(t.n)}</b> · ${t.name}${t.l?" · Einheimische":""}<br><span class="mut">${t.i} · ${dt(t.c)} · ${eur(t.price)} · ${t.pay}</span></div><div>${t.st=="ref"?'<span class="tag">Erstattet</span>':""}<button class="btn" data-a="show:${t.i}">Ticket</button>${t.st=="ok"?(S.rc==t.i?`<button class="btn r" data-a="refund:${t.i}">Ja, erstatten</button><button class="btn" data-a="rf:">Nein</button>`:`<button class="btn r" data-a="rf:${t.i}">Erstatten</button>`):""}</div></div>`}
+function listH(){const all=ldT(),f=all.filter(t=>match(t,S.q));
+ if(S.v=="ver")return(f.slice(0,100).map(rowH).join("")||'<p class="mut">Keine Tickets.</p>');
+ if(S.v=="ref")return S.q.trim()?(f.map(rowH).join("")||'<p class="mut">Kein Ticket gefunden.</p>'):'<p class="mut">Name, Ticketnummer oder QR-Code eingeben bzw. scannen.</p>';
+ const g={};all.filter(t=>t.l).forEach(t=>{(g[t.n.toLowerCase()]=g[t.n.toLowerCase()]||[]).push(t)});
+ const ks=Object.keys(g).filter(k=>g[k].some(t=>match(t,S.q))&&(!S.q.trim()||S.q.startsWith("FHR1.")||k.includes(S.q.trim().toLowerCase())||g[k].some(t=>t.i.toLowerCase().includes(S.q.trim().toLowerCase())))).sort();
+ return ks.map(k=>{const a=g[k],act=a.filter(t=>t.st=="ok");return`<details><summary>${esc(a[0].n)} <span class="mut" style="font-weight:400">· ${a.length} Ticket${a.length>1?"s":""} · ${eur(act.reduce((s,t)=>s+t.price,0))}</span></summary>${a.map(rowH).join("")}</details>`}).join("")||'<p class="mut">Keine Einheimischen gefunden.</p>'}
+function tkH(t){return`<div class="tk">${t.st=="ref"?'<div class="st">ERSTATTET</div>':""}<div class="th"><b>${NAME}</b><span>Fahrschein</span></div><div class="tb"><div class="pn">${esc(t.n)}</div><div class="tf0">${t.name}${t.l?" · Einheimische":""}</div><div class="qr" data-q="${t.qr}"></div><div class="no">${t.i}</div><table><tr><td>Gültig ab</td><td>${dt(t.f)}</td></tr><tr><td>Gültig bis</td><td>${dt(t.u)}</td></tr><tr><td>Preis</td><td>${eur(t.price)} · ${t.pay}</td></tr></table></div><div class="ft"><b>Nur mit Personalausweis gültig.</b>Der Fahrschein ist personengebunden und nicht übertragbar.</div></div>`}
+function view(){const a=document.getElementById("app");["kasse","ver","loc","ref","ctl"].forEach(k=>document.getElementById("n_"+k).className="btn"+(S.v==k||(S.v=="tk"&&k=="kasse")?" on":""));
+ const al=ALLOW[S.role]||[];["kasse","ver","loc","ref","ctl"].forEach(k=>document.getElementById("n_"+k).style.display=al.includes(k)?"":"none");document.getElementById("n_out").style.display=S.role?"":"none";if(S.role&&!al.includes(S.v)&&S.v!="tk")S.v=al[0];if(S.v=="ctl"&&S.role)return a.innerHTML=ctl();
+ if(!S.role)return a.innerHTML=`<div class="login"><h2>Anmelden</h2><input type="text" id="u" placeholder="Benutzer (admin, kasse, kontrolle)" autocapitalize="none"><input type="password" id="pw" placeholder="Passwort"><button class="btn p" data-a="login" style="width:100%;margin-top:8px">Anmelden</button><p class="mut" id="err"></p></div>`;
+ const m=S.msg?`<div class="msg">${esc(S.msg)}</div>`:"";
+ if(S.v=="tk"){a.innerHTML=`<div class="row noprint"><button class="btn p" data-a="print">Drucken / als PDF sichern</button><button class="btn" data-a="done">${S.sale?"Neuer Verkauf":"Schließen"}</button></div>`+S.tk.map(tkH).join("");
+  a.querySelectorAll(".qr").forEach(e=>{const q=qrcode(0,"M");q.addData(e.dataset.q);q.make();e.innerHTML=q.createImgTag(6,0)});return}
+ if(S.v=="ver"||S.v=="loc"||S.v=="ref"){const t=ldT(),d=new Date().toDateString(),td=t.filter(x=>x.st=="ok"&&new Date(x.c).toDateString()==d);
+  a.innerHTML=m+`<h2 style="margin:0 0 8px">${{ver:"Verlauf",loc:"Einheimische",ref:"Erstattung"}[S.v]}</h2>`+(S.v=="ver"?`<p class="mut">Heute: ${td.length} Tickets · ${eur(td.reduce((s,x)=>s+x.price,0))}</p>`:"")+`<div class="row"><input type="text" id="q" value="${esc(S.q)}" placeholder="${S.v=="ref"?"Vor-/Nachname, Ticketnummer oder QR-Text":"Name oder Ticketnummer suchen"}" style="flex:1;margin:0">${S.v=="ref"?`<button class="btn p" data-a="cam">${S.cam?"Kamera aus":"QR scannen"}</button>`:""}</div><video id="vid" playsinline muted style="display:${S.cam?"block":"none"}"></video><div id="list">${listH()}</div>`;return}
+ const ok=S.fn.trim().length>1&&S.ln.trim().length>1,last=ld("fhr_last",[]).length;
+ let h=m+`<div class="row" style="margin-top:0"><input type="text" id="fn" placeholder="Vorname" value="${esc(S.fn)}" style="flex:1;min-width:140px;margin:0"><input type="text" id="ln" placeholder="Nachname" value="${esc(S.ln)}" style="flex:1;min-width:140px;margin:0"></div><div class="row"><button class="btn${S.loc?" on":""}" data-a="loc">Einheimische −25 %</button><span style="flex:1"></span>${last?'<button class="btn" data-a="last">Letzter Vorgang</button>':""}${S.role=="admin"?'<button class="btn" data-a="cfg">Preise</button>':""}</div>`;
+ if(S.cfg)h+=`<div class="card"><table style="width:100%">${T.map(t=>`<tr><td>${t[1]}</td><td style="text-align:right"><input type="text" data-p="${t[0]}" value="${base(t[0]).toFixed(2).replace(".",",")}" inputmode="decimal" style="width:90px;padding:6px;margin:3px 0"> €</td></tr>`).join("")}</table></div>`;
+ h+=`<div class="grid">${T.map(t=>`<button class="t${S.sel==t[0]?" on":""}" data-a="s:${t[0]}">${t[1]}<small>${S.loc?`<s>${eur(unit(t[0],0))}</s>`:""}</small><strong>${eur(unit(t[0],S.loc))}</strong></button>`).join("")}</div><div style="height:80px"></div>`;
+ if(S.pay){const c=tot(),g=S.given,back=g-c;h+=`<div class="card"><div class="row" style="margin-top:0"><button class="btn${S.pay=="Karte"?" on":""}" data-a="pay:Karte">Karte</button><button class="btn${S.pay=="Bar"?" on":""}" data-a="pay:Bar">Bar</button></div>`;
+  if(S.pay=="Bar")h+=`<div class="money">${DEN.map(d=>`<button class="btn" data-a="d:${d}">${d>=100?d/100+" €":d+" ct"}</button>`).join("")}</div><div class="pad">${[1,2,3,4,5,6,7,8,9,",",0,"⌫"].map(k=>`<button class="btn" data-a="k:${k}">${k}</button>`).join("")}</div><div class="row"><button class="btn" data-a="exact">Passend</button><button class="btn" data-a="clr">Zurücksetzen</button></div><p>Gegeben <b>${eur(g)}</b> · ${back>=0?`Rückgeld <b class="sum">${eur(back)}</b>`:`<span class="mut">Es fehlen ${eur(-back)}</span>`}</p>`;
+  h+=`<button class="btn p" data-a="fin" ${S.pay=="Bar"&&back<0?"disabled":""} style="width:100%;padding:14px">Verkauf abschließen und drucken · ${eur(c)}</button></div>`}
+ h+=`<div class="bar"><div><div class="mut">${T.find(x=>x[0]==S.sel)[1]}${S.loc?" · Einheimische":""}</div><div class="sum">${eur(tot())}</div></div><button class="btn p" id="topay" data-a="topay" style="padding:14px 28px" ${ok?"":"disabled"}>Bezahlen</button></div>`;a.innerHTML=h}
+function ctl(){const r=S.res;return`<button class="btn p" data-a="cam" style="width:100%;padding:14px">${S.cam?"Kamera aus":"Ticket scannen"}</button><video id="vid" playsinline muted style="display:${S.cam?"block":"none"}"></video><div class="row"><input type="text" id="man" placeholder="QR-Text manuell einfügen" style="flex:1;margin:0"><button class="btn" data-a="man">Prüfen</button></div>`+(r?`<div class="res ${r.ok?"ok":"bad"}"><h2>${r.ok?"GÜLTIG":"UNGÜLTIG"}</h2>${r.why?`<p>${r.why}</p>`:""}${r.p?`<div class="nm">${esc(r.p.n)}</div><p>${r.name}${r.p.l?" · Einheimische":""}</p><p>${r.p.i} · bis ${dt(r.p.u)}</p>`:""}${r.ok?`<p style="font-size:24px;font-weight:600;margin:8px 0">Noch gültig: ${left(r.left)}</p>`:""}${r.use?`<p>${r.use}</p>`:""}${r.ok?"<p><b>Name mit Personalausweis abgleichen</b></p>":""}</div>`:"")}
+let stream=null,raf=0;
+async function camOn(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});S.cam=true;view();const v=document.getElementById("vid");v.srcObject=stream;await v.play();const c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true});
+ const tick=async()=>{if(!S.cam)return;if(v.videoWidth){c.width=v.videoWidth;c.height=v.videoHeight;x.drawImage(v,0,0);const q=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(q&&q.data){camOff();if(S.v=="ctl")S.res=await verify(q.data);else S.q=q.data;view();return}}raf=requestAnimationFrame(tick)};tick()}catch(e){S.cam=false;if(S.v=="ctl")S.res={ok:0,why:"Kein Kamerazugriff – bitte QR-Text manuell eingeben"};view()}}
+function camOff(){S.cam=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
+function show(list,sale){S.tk=list;S.sale=sale;S.v="tk"}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const[a,x]=b.dataset.a.split(":");
+ if(a=="v"){if(S.cam)camOff();S.v=x;S.res=null;S.q="";S.rc=null;S.msg=""}
+ else if(a=="login"){const u=document.getElementById("u").value.trim().toLowerCase(),pw=document.getElementById("pw").value;if(USERS[u]&&USERS[u][0]==pw){S.role=USERS[u][1];S.v=ALLOW[S.role][0]}else return document.getElementById("err").textContent="Zugangsdaten falsch"}
+ else if(a=="out"){if(S.cam)camOff();S.role=null;S.res=null;S.pay=null;S.q="";S.msg="";S.v="kasse"}
+ else if(a=="s")S.sel=x;else if(a=="loc")S.loc=!S.loc;else if(a=="cfg")S.cfg=!S.cfg;
+ else if(a=="topay"){S.pay="Karte";S.given=0;S.buf=""}else if(a=="pay"){S.pay=x;S.given=0;S.buf=""}
+ else if(a=="d"){S.buf="";S.given+=+x}else if(a=="exact"){S.buf="";S.given=tot()}else if(a=="clr"){S.buf="";S.given=0}
+ else if(a=="k"){S.buf=x=="⌫"?S.buf.slice(0,-1):(x==","&&S.buf.includes(","))||/,\d\d$/.test(S.buf)?S.buf:S.buf+x;S.given=Math.round(parseFloat(S.buf.replace(",","."))*100)||0}
+ else if(a=="fin"){show(await issue(),true);S.pay=null;view();setTimeout(()=>{try{print()}catch(e){}},600);return}
+ else if(a=="print")return print();
+ else if(a=="done"){if(S.sale){S.fn=S.ln="";S.loc=false}S.v=S.sale?"kasse":(S.prevv||"kasse");S.msg=""}
+ else if(a=="last"){const ids=ld("fhr_last",[]);show(ldT().filter(t=>ids.includes(t.i)),false);S.prevv="kasse"}
+ else if(a=="show"){S.prevv=S.v;show(ldT().filter(t=>t.i==x),false)}
+ else if(a=="rf")S.rc=x||null;
+ else if(a=="refund"){const all=ldT(),t=all.find(y=>y.i==x);if(t){t.st="ref";t.rt=Date.now();svT(all);S.msg=`${t.n} · ${t.i} erstattet: ${eur(t.price)} zurück (${t.pay}). Das Ticket ist ungültig.`}S.rc=null}
+ else if(a=="cam"){if(S.cam)camOff();else{S.res=null;return camOn()}}
+ else if(a=="man")S.res=await verify(document.getElementById("man").value);
+ view()});
+document.addEventListener("input",e=>{const i=e.target.id;if(i=="fn"||i=="ln"){S[i]=e.target.value;const b=document.getElementById("topay");if(b)b.disabled=!(S.fn.trim().length>1&&S.ln.trim().length>1)}else if(i=="q"){S.q=e.target.value;S.rc=null;document.getElementById("list").innerHTML=listH()}});
+document.addEventListener("change",e=>{const k=e.target.dataset.p;if(!k)return;const v=parseFloat(e.target.value.replace(",","."));if(v>=0){P[k]=v;sv("fhr_prices",P)}view()});
+view();
+</script></body></html>
